@@ -3,7 +3,7 @@
 #include "hal/bright/bright.h"
 #include "hal/device.h"
 #include "hal/inputs/buttons.h"
-#define SEL_BTN 14
+#define SEL_BTN 47
 #define ESC_BTN 0
 #define BTN_ACT LOW
 #define DW_BTN 40
