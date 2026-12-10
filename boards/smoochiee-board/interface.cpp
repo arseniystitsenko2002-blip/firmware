@@ -3,7 +3,7 @@
 #include "hal/bright/bright.h"
 #include "hal/device.h"
 #include "hal/inputs/buttons.h"
-#define SEL_BTN 15
+#define SEL_BTN 16
 #define BTN_ACT LOW
 #define DW_BTN 40
 #define L_BTN 39
@@ -49,6 +49,12 @@ void _setup_gpio() {
     bruceConfigPins.SDCARD_bus = {
         (gpio_num_t)18, (gpio_num_t)8, (gpio_num_t)17, (gpio_num_t)3
     }; // sck,miso,mosi,cs
+
+    int testPins[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 45, 47, 48};
+    for (int p : testPins) {
+        pinMode(p, INPUT_PULLUP);
+        if (digitalRead(p) == LOW) Serial.printf("\n>>> PRESSED PIN: %d <<<\n", p);
+    }
 
     hal_buttons_init(buttonsCfg(), 5);
 
