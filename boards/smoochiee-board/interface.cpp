@@ -11,7 +11,8 @@
 #define R_BTN 38
 #define UP_BTN 41
 
-static DeviceButtons buttonsCfg() { return DeviceButtons{L_BTN, R_BTN, UP_BTN, DW_BTN, SEL_BTN, ESC-BTN}; }
+static DeviceButtons buttonsCfg() { return DeviceButtons{(int8_t)L_BTN, (int8_t)R_BTN, (int8_t)UP_BTN, (int8_t)DW_BTN, (int8_t)SEL_BTN, (int8_t)ESC_BTN}; }
+
 /***************************************************************************************
 ** Function name: _setup_gpio()
 ** Location: main.cpp
@@ -30,8 +31,8 @@ void _setup_gpio() {
     bruceConfigPins.i2c_bus = {(gpio_num_t)47, (gpio_num_t)48}; // sda, scl (Grove)
     bruceConfigPins.rfTx = 47;
     bruceConfigPins.rfRx = 48;
-    bruceConfigPins.irTx = 5;
-    bruceConfigPins.irRx = 4;
+    bruceConfigPins.irTx = 4;
+    bruceConfigPins.irRx = -1;
     bruceConfigPins.rotation = 1;
     bruceConfigPins.uart_bus = {(gpio_num_t)2, (gpio_num_t)1};   // rx, tx
     bruceConfigPins.gps_bus = {(gpio_num_t)2, (gpio_num_t)1};    // rx, tx
@@ -50,9 +51,7 @@ void _setup_gpio() {
     bruceConfigPins.SDCARD_bus = {
         (gpio_num_t)18, (gpio_num_t)8, (gpio_num_t)17, (gpio_num_t)3
     }; // sck,miso,mosi,cs
-
-
-    hal_buttons_init(buttonsCfg(), 6);
+hal_buttons_init(buttonsCfg(), 6);
 
     pinMode(bruceConfigPins.CC1101_bus.cs, OUTPUT);
     pinMode(bruceConfigPins.NRF24_bus.cs, OUTPUT);
