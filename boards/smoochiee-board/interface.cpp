@@ -4,13 +4,14 @@
 #include "hal/device.h"
 #include "hal/inputs/buttons.h"
 #define SEL_BTN 5
+#define ESC_BTN 0
 #define BTN_ACT LOW
 #define DW_BTN 40
 #define L_BTN 39
 #define R_BTN 38
 #define UP_BTN 41
 
-static DeviceButtons buttonsCfg() { return DeviceButtons{L_BTN, R_BTN, UP_BTN, DW_BTN, SEL_BTN}; }
+static DeviceButtons buttonsCfg() { return DeviceButtons{L_BTN, R_BTN, UP_BTN, DW_BTN, SEL_BTN, ESC-BTN}; }
 /***************************************************************************************
 ** Function name: _setup_gpio()
 ** Location: main.cpp
@@ -51,7 +52,7 @@ void _setup_gpio() {
     }; // sck,miso,mosi,cs
 
 
-    hal_buttons_init(buttonsCfg(), 5);
+    hal_buttons_init(buttonsCfg(), 6);
 
     pinMode(bruceConfigPins.CC1101_bus.cs, OUTPUT);
     pinMode(bruceConfigPins.NRF24_bus.cs, OUTPUT);
