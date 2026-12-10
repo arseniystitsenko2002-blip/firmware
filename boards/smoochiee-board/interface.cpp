@@ -3,16 +3,14 @@
 #include "hal/bright/bright.h"
 #include "hal/device.h"
 #include "hal/inputs/buttons.h"
-#define SEL_BTN 47
-#define ESC_BTN 0
+#define SEL_BTN 15
 #define BTN_ACT LOW
 #define DW_BTN 40
 #define L_BTN 39
 #define R_BTN 38
 #define UP_BTN 41
 
-static DeviceButtons buttonsCfg() { return DeviceButtons{L_BTN, R_BTN, UP_BTN, DW_BTN, SEL_BTN, ESC_BTN}; }
-
+static DeviceButtons buttonsCfg() { return DeviceButtons{L_BTN, R_BTN, UP_BTN, DW_BTN, SEL_BTN}; }
 /***************************************************************************************
 ** Function name: _setup_gpio()
 ** Location: main.cpp
