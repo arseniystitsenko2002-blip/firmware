@@ -3,8 +3,8 @@
 #include "hal/bright/bright.h"
 #include "hal/device.h"
 #include "hal/inputs/buttons.h"
-#define SEL_BTN 0
-#define ESC_BTN -1
+#define SEL_BTN 1
+#define ESC_BTN 0
 #define BTN_ACT LOW
 #define DW_BTN 40
 #define L_BTN 39
@@ -23,9 +23,9 @@ static DeviceButtons buttonsCfg() { return DeviceButtons{(int8_t)L_BTN, (int8_t)
 
 void _setup_gpio() {
     // INMP441, standard (Philips) I2S
-    bruceConfigPins.mic_bus = {
-        (gpio_num_t)1, (gpio_num_t)10, (gpio_num_t)2, MIC_TYPE_I2S_PHILIPS
-    }; // clk,data,ws,type
+ bruceConfigPins.mic_i2s = {
+    (gpio_num_t)-1, (gpio_num_t)10, (gpio_num_t)2, I2S_PHILIPS
+}; // clk,data,ws,type
     bruceConfigPins.buzzer = 44;
     bruceConfigPins.sys_i2c = {(gpio_num_t)47, (gpio_num_t)48}; // sda, scl
     bruceConfigPins.i2c_bus = {(gpio_num_t)47, (gpio_num_t)48}; // sda, scl (Grove)
@@ -34,9 +34,9 @@ void _setup_gpio() {
     bruceConfigPins.irTx = 4;
     bruceConfigPins.irRx = -1;
     bruceConfigPins.rotation = 1;
-    bruceConfigPins.uart_bus = {(gpio_num_t)2, (gpio_num_t)1};   // rx, tx
-    bruceConfigPins.gps_bus = {(gpio_num_t)2, (gpio_num_t)1};    // rx, tx
-    bruceConfigPins.badusb_bus = {(gpio_num_t)2, (gpio_num_t)1}; // rx, tx (shares SERIAL bus)
+    bruceConfigPins.uart_bus = {(gpio_num_t)2, (gpio_num_t)-1};   // rx, tx
+    bruceConfigPins.gps_bus = {(gpio_num_t)2, (gpio_num_t)-1};    // rx, tx
+    bruceConfigPins.badusb_bus = {(gpio_num_t)2, (gpio_num_t)-1}; // rx, tx (shares SERIAL bus)
     // Board's default/generic SPI bus (used by drivers without their own bus, e.g. RC522-SPI)
     bruceConfigPins.outer_bus = {(gpio_num_t)13, (gpio_num_t)11, (gpio_num_t)12, (gpio_num_t)43};
     bruceConfigPins.PN532_bus = {(gpio_num_t)13, (gpio_num_t)11, (gpio_num_t)12, (gpio_num_t)43};
