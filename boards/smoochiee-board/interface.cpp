@@ -79,28 +79,20 @@ hal_buttons_init(buttonsCfg(), 6);
 void _post_setup_gpio() {
     // Backlight control via PWM (must be after TFT init)
     hal_bright_attach(TFT_BL);
-    hal_bright_set(TFT_BL, 100); // Full brightness initially
+   pinMode(TFT_BL, OUTPUT);
+    digitalWrite(TFT_BL, HIGH);
 }
 bool isCharging() {
     // PPM.disableBatterPowerPath();
-    return hal_pmic_is_charging();
+    return false;
 }
 
 int getBattery() {
-    int voltage = hal_pmic_get_batt_voltage_mv();
-    int percent = (voltage - 3300) * 100 / (float)(4150 - 3350);
-
-    if (percent < 0) return 1;
-    if (percent > 100) percent = 100;
-
-    if (hal_pmic_is_charging() && percent >= 97) {
-        hal_pmic_disable_bat_load();
-        percent = 95; // estimate still charging
-    }
-
-    if (hal_pmic_is_charge_done()) { percent = 100; }
-
-    return percent;
+  int mv = analogReadMilliVolts(2) * 2;
+  int percent = (mv - 3300) * 100 / (4150 - 3300);
+  if (percent < 0) return 0;
+  if (percent > 100) return 100;
+  return percent;
 }
 
 /*********************************************************************
@@ -108,8 +100,16 @@ int getBattery() {
 ** location: settings.cpp
 ** set brightness value
 **********************************************************************/
-void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
-
+void _setBrightness(uint8_t brightval) {
+  if (brightval >= 95) {
+    ledcDetach(TFT_BL);
+    pinMode(TFT_BL, OUTPUT);
+    digitalWrite(TFT_BL, HIGH);
+  } else {
+    hal_bright_attach(TFT_BL);
+    hal_bright_set(TFT_BL, map(brightval, 0, 100, 0, 255));
+  }
+}
 /*********************************************************************
 ** Function: InputHandler
 ** Handles the variables PrevPress, NextPress, SelPress, AnyKeyPress and EscPress
@@ -132,7 +132,7 @@ void InputHandler(void) {
 ** Turns off the device (or try to)
 **********************************************************************/
 void powerOff() {
-    esp_sleep_enable_ext0_wakeup((gpio_num_t)SEL_BTN, BTN_ACT);
+    esp_sleep_enable_ext0_wakeup((gpio_num_t)ESC_BTN, BTN_ACT);
     esp_deep_sleep_start();
 }
 
