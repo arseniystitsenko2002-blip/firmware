@@ -23,7 +23,7 @@ static DeviceButtons buttonsCfg() { return DeviceButtons{(int8_t)L_BTN, (int8_t)
 
 void _setup_gpio() {
     // INMP441, standard (Philips) I2S
- bruceConfigPins.mic_i2s = {
+ bruceConfigPins.mic_bus = {
     (gpio_num_t)-1, (gpio_num_t)10, (gpio_num_t)2, I2S_PHILIPS
 }; // clk,data,ws,type
     bruceConfigPins.buzzer = 44;
