@@ -3,8 +3,8 @@
 #include "hal/bright/bright.h"
 #include "hal/device.h"
 #include "hal/inputs/buttons.h"
-#define SEL_BTN 5
-#define ESC_BTN 0
+#define SEL_BTN 0
+#define ESC_BTN -1
 #define BTN_ACT LOW
 #define DW_BTN 40
 #define L_BTN 39
@@ -114,7 +114,34 @@ void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 ** Function: InputHandler
 ** Handles the variables PrevPress, NextPress, SelPress, AnyKeyPress and EscPress
 **********************************************************************/
-void InputHandler(void) { hal_buttons_poll_5(buttonsCfg()); }
+void InputHandler(void) {
+  hal_buttons_poll_5(buttonsCfg());
+  static const uint8_t pins[] = {1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 21, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48};
+  static int baseState[50];
+  static bool ready = false;
+  if (!ready) {
+    delay(500);
+    for (uint8_t p : pins) {
+      if (p == 5 || p == 9 || p == 1) continue;
+      pinMode(p, INPUT_PULLDOWN);
+      delay(2);
+      baseState[p] = digitalRead(p);
+    }
+    ready = true;
+  }
+  for (uint8_t p : pins) {
+    if (p == 5 || p == 9 || p == 1) continue;
+    int cur = digitalRead(p);
+    if (cur != baseState[p]) {
+      tft.fillRect(0, 0, 180, 22, TFT_BLACK);
+      tft.setCursor(5, 5);
+      tft.setTextColor(TFT_YELLOW, TFT_BLACK);
+      tft.printf("CHANGED: %d (%d->%d)", p, baseState[p], cur);
+      delay(300);
+    }
+  }
+}
+
 
 /*********************************************************************
 ** Function: powerOff
