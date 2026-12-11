@@ -114,33 +114,7 @@ void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 ** Function: InputHandler
 ** Handles the variables PrevPress, NextPress, SelPress, AnyKeyPress and EscPress
 **********************************************************************/
-void InputHandler(void) {
-  hal_buttons_poll_5(buttonsCfg());
-  static const uint8_t pList[] = {0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 21, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48};
-  static bool init = false;
-  if (!init) {
-    for (uint8_t p : pList) {
-      if (p != 0 && p != 38 && p != 39 && p != 40 && p != 41 && p != 44 && p != 47 && p != 48) {
-        pinMode(p, INPUT_PULLUP);
-      }
-    }
-    init = true;
-  }
-  tft.setTextSize(1);
-  for (int i = 0; i < 25; i++) {
-    uint8_t p = pList[i];
-    int v = digitalRead(p);
-    int x = (i % 9) * 26 + 4;
-    int y = (i / 9) * 11 + 4;
-    tft.setCursor(x, y);
-    tft.setTextColor(v ? TFT_GREEN : TFT_RED, TFT_BLACK);
-    tft.printf("%02d", p);
-  }
-  tft.setCursor(4, 38);
-  tft.setTextColor(TFT_CYAN, TFT_BLACK);
-  tft.printf("A1:%d A2:%d A4:%d", analogRead(1), analogRead(2), analogRead(4));
-}
-
+void InputHandler(void) { hal_buttons_poll_5(buttonsCfg()); }
 
 
 /*********************************************************************
