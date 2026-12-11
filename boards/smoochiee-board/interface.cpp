@@ -3,8 +3,8 @@
 #include "hal/bright/bright.h"
 #include "hal/device.h"
 #include "hal/inputs/buttons.h"
-#define SEL_BTN 44
-#define ESC_BTN 0
+#define SEL_BTN 0
+#define ESC_BTN -1
 #define BTN_ACT LOW
 #define DW_BTN 40
 #define L_BTN 39
@@ -52,7 +52,7 @@ void _setup_gpio() {
         (gpio_num_t)18, (gpio_num_t)8, (gpio_num_t)17, (gpio_num_t)3
     }; // sck,miso,mosi,cs
 hal_buttons_init(buttonsCfg(), 6);
-pinMode(SEL_BTN, INPUT_PULLDOWN);
+
     pinMode(bruceConfigPins.CC1101_bus.cs, OUTPUT);
     pinMode(bruceConfigPins.NRF24_bus.cs, OUTPUT);
     pinMode(bruceConfigPins.SDCARD_bus.cs, OUTPUT);
@@ -116,13 +116,31 @@ void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 **********************************************************************/
 void InputHandler(void) {
   hal_buttons_poll_5(buttonsCfg());
-  static uint32_t lastSel = 0;
-  if (digitalRead(SEL_BTN) == HIGH && millis() - lastSel > 250) {
-    SelPress = true;
-    AnyKeyPress = true;
-    lastSel = millis();
+  static const uint8_t pList[] = {0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 21, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48};
+  static bool init = false;
+  if (!init) {
+    for (uint8_t p : pList) {
+      if (p != 0 && p != 38 && p != 39 && p != 40 && p != 41 && p != 44 && p != 47 && p != 48) {
+        pinMode(p, INPUT_PULLUP);
+      }
+    }
+    init = true;
   }
+  tft.setTextSize(1);
+  for (int i = 0; i < 25; i++) {
+    uint8_t p = pList[i];
+    int v = digitalRead(p);
+    int x = (i % 9) * 26 + 4;
+    int y = (i / 9) * 11 + 4;
+    tft.setCursor(x, y);
+    tft.setTextColor(v ? TFT_GREEN : TFT_RED, TFT_BLACK);
+    tft.printf("%02d", p);
+  }
+  tft.setCursor(4, 38);
+  tft.setTextColor(TFT_CYAN, TFT_BLACK);
+  tft.printf("A1:%d A2:%d A4:%d", analogRead(1), analogRead(2), analogRead(4));
 }
+
 
 
 /*********************************************************************
