@@ -114,7 +114,16 @@ void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 ** Function: InputHandler
 ** Handles the variables PrevPress, NextPress, SelPress, AnyKeyPress and EscPress
 **********************************************************************/
-void InputHandler(void) { hal_buttons_poll_5(buttonsCfg()); }
+void InputHandler(void) {
+  hal_buttons_poll_5(buttonsCfg());
+  static uint32_t lastEsc = 0;
+  if (digitalRead(ESC_BTN) == LOW && millis() - lastEsc > 250) {
+    EscPress = true;
+    AnyKeyPress = true;
+    lastEsc = millis();
+  }
+}
+
 
 
 /*********************************************************************
